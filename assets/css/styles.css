@@ -1,0 +1,149 @@
+body{margin:0;background:#ffffff;color:#2c2e35;font-family:"Frutiger LT Std",Frutiger,Tahoma,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#005487;text-decoration:none}a:hover{color:#003a70}
+a:focus-visible,button:focus-visible{outline:2px solid #4197cb;outline-offset:2px}
+
+/* ---------- keyframes ---------- */
+@keyframes fxUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes fxDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@keyframes fxFade{from{opacity:0}to{opacity:1}}
+@keyframes kenburns{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes drift{0%,100%{transform:scale(1) translate(0,0)}50%{transform:scale(1.06) translate(-1.5%,-1%)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes revealUp{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
+@keyframes clipIn{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes zoomOut{from{transform:scale(1.2)}to{transform:scale(1)}}
+@keyframes parallax{from{transform:translateY(-9%)}to{transform:translateY(9%)}}
+@keyframes parallaxStrong{from{transform:translateY(-12%) scale(1.04)}to{transform:translateY(12%) scale(1)}}
+@keyframes parallaxA{from{transform:translateY(-11%)}to{transform:translateY(11%)}}
+@keyframes parallaxB{from{transform:translateY(11%)}to{transform:translateY(-11%)}}
+@keyframes liftCard{from{transform:translateY(120px)}to{transform:translateY(-40px)}}
+@keyframes lineGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ---------- hero entrance ---------- */
+.kb{animation:kenburns 2.6s cubic-bezier(.2,.7,.2,1) both,drift 26s ease-in-out 2.6s infinite}
+.fx-down{animation:fxDown .9s cubic-bezier(.2,.7,.2,1) .1s both}
+.fx-up{animation:fxUp 1.1s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.25s}.d2{animation-delay:.45s}.d3{animation-delay:.7s}.d4{animation-delay:.9s}.d5{animation-delay:1.3s}
+.cue-line{animation:cue 2.2s cubic-bezier(.6,0,.4,1) infinite}
+
+/* ---------- scroll-driven reveals ---------- */
+@supports (animation-timeline: view()){
+  .reveal{animation:revealUp linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  .stagger > *{animation:revealUp linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  .stagger > *:nth-child(3n+2){animation-range:entry 10% entry 80%}
+  .stagger > *:nth-child(3n+3){animation-range:entry 20% entry 90%}
+  .stats > *:nth-child(2){animation-range:entry 8% entry 78%}
+  .stats > *:nth-child(3){animation-range:entry 16% entry 86%}
+  .stats > *:nth-child(4){animation-range:entry 24% entry 94%}
+  .reveal-img{animation:clipIn linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+  .reveal-img img{animation:zoomOut linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+  .par{animation:parallax linear both;animation-timeline:view()}
+  .par-strong{animation:parallaxStrong linear both;animation-timeline:view()}
+  .par-a{animation:parallaxA linear both;animation-timeline:view()}
+  .par-b{animation:parallaxB linear both;animation-timeline:view()}
+  .lift{animation:liftCard linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  .rule-grow{transform-origin:left;animation:lineGrow linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+}
+
+/* ---------- hover effects ---------- */
+.btn-solid,.btn-ghost,.btn-navy{transition:background-color .3s ease,transform .3s ease,color .3s ease}
+.btn-solid:hover{background:#e3e6ee !important;transform:translateY(-2px)}
+.btn-ghost:hover{background:rgba(255,255,255,0.14) !important;transform:translateY(-2px)}
+.btn-navy:hover{background:#005487 !important;transform:translateY(-2px)}
+.nav-link{position:relative;transition:opacity .3s}
+.nav-link::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.nav-link:hover{color:#ffffff !important;opacity:1 !important}
+.nav-link:hover::after{transform:scaleX(1);transform-origin:left}
+.arrow-link svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.arrow-link:hover svg{transform:translateX(6px)}
+.hz{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.zoom:hover .hz{transform:scale(1.05)}
+.tile{position:relative;overflow:clip;transition:background-color .4s ease}
+.tile:hover{background:#ecf3f9 !important}
+.tile-bar{position:absolute;left:0;top:0;height:3px;width:100%;background:#4197cb;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .tile-bar{transform:scaleX(1)}
+.tile-arrow{transition:transform .4s cubic-bezier(.2,.7,.2,1),opacity .4s;opacity:.35}
+.tile:hover .tile-arrow{transform:translate(4px,-4px);opacity:1}
+.tile-title{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .tile-title{transform:translateX(4px)}
+.row{transition:background-color .4s ease}
+.row:hover{background:rgba(255,255,255,0.04)}
+.row-inner{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.row:hover .row-inner{transform:translateX(10px)}
+.row-title{transition:color .3s}
+.row:hover .row-title{color:#95d4e9}
+@keyframes marqueeRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.logo-marquee{animation:fxFade 1.2s ease .2s both}
+.logo-track{animation:marqueeRight 45s linear infinite}
+.logo-marquee:hover .logo-track{animation-play-state:paused}
+.acc-logo{filter:grayscale(1) contrast(1.05);opacity:.62;transition:filter .5s ease,opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.logo-cell:hover .acc-logo{filter:none;opacity:1;transform:scale(1.04)}
+.photo-track{animation:marquee 60s linear infinite}
+.photo-marquee:hover .photo-track{animation-play-state:paused !important}
+.photo-tile img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s ease}
+.photo-tile:hover img{transform:scale(1.06)}
+.pause-btn{transition:transform .3s ease,background-color .3s ease}
+.pause-btn:hover{background:#e3e6ee !important;transform:translate(-50%,-50%) scale(1.08) !important}
+.bar{animation:wave 2.6s ease-in-out infinite;transform-origin:center}
+/* ---------- patient story: image grows taller as it scrolls into view ---------- */
+@keyframes storyGrow{from{height:320px}to{height:600px}}
+@supports (animation-timeline: view()){
+  .story-img{animation:storyGrow linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+}
+
+/* ---------- proof cards ---------- */
+.proof{transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .4s ease}
+.proof:hover{transform:translateY(-6px);filter:brightness(1.03)}
+.proof-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#4197cb;transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.proof:hover .proof-bar{transform:scaleX(1)}
+.proof-icon{transition:background-color .4s ease,color .4s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.proof:hover .proof-icon{background:#202945;color:#ffffff !important;transform:rotate(-8deg) scale(1.06)}
+
+/* ---------- living cells: drift down through every section ---------- */
+.cells-layer{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:clip}
+.cell-lane{position:absolute;top:0;height:100%;will-change:transform;animation:laneFall linear infinite}
+@keyframes laneFall{from{transform:translateY(-3%)}to{transform:translateY(100%)}}
+.cell-sway{animation:cellSway ease-in-out infinite alternate}
+@keyframes cellSway{from{transform:translateX(calc(var(--sway) * -1))}to{transform:translateX(var(--sway))}}
+@keyframes cellBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes nucleusPulse{0%,100%{opacity:.9}50%{opacity:.45}}
+@keyframes splitL{0%,35%{transform:translateX(0)}55%,100%{transform:translateX(-58%)}}
+@keyframes splitR{0%,35%{transform:translateX(0)}55%,100%{transform:translateX(58%)}}
+.cell{position:relative;border-radius:9999px;border:1px solid rgba(65,151,203,0.55);background:radial-gradient(circle at 35% 30%, rgba(229,246,255,0.75), rgba(101,178,232,0.28) 45%, rgba(65,151,203,0.08) 70%);animation:cellBreathe 4s ease-in-out infinite}
+.cell::after{content:"";position:absolute;left:38%;top:36%;width:26%;height:26%;border-radius:9999px;background:#4197cb;animation:nucleusPulse 3s ease-in-out infinite}
+.cell-pair{position:relative}
+.cell-pair .cell{position:absolute;inset:0}
+.cell-pair .l{animation:splitL 9s ease-in-out infinite alternate,cellBreathe 4s ease-in-out infinite}
+.cell-pair .r{animation:splitR 9s ease-in-out infinite alternate,cellBreathe 4s ease-in-out infinite}
+
+@keyframes thProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(101,178,232,0.7)}100%{box-shadow:0 0 0 10px rgba(101,178,232,0)}}
+.th-progress{position:absolute;inset:0;background:#65b2e8;transform-origin:left;animation:thProgress 7s linear forwards}
+.th-tab{transition:opacity .4s ease}
+.th-tab:hover{opacity:1 !important}
+.th-title{transition:color .3s ease}
+.th-tab:hover .th-title{color:#95d4e9}
+.th-img{transition:opacity 1s ease,transform 7s cubic-bezier(.2,.7,.2,1)}
+.pulse-dot{animation:pulseRing 1.8s ease-out infinite}
+.hero-chip{transition:background-color .3s ease}
+.hero-chip:hover{background:rgba(255,255,255,0.22) !important;color:#ffffff}
+.hero-chip svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.hero-chip:hover svg{transform:translateX(4px)}
+.loc-img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.loc-card:hover .loc-img{transform:scale(1.07)}
+.loc-arrow{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.loc-card:hover .loc-arrow{transform:rotate(45deg)}
+.stat{transition:background-color .4s ease}
+.stat:hover{background:rgba(255,255,255,0.6)}
+.foot-link{transition:color .3s}
+.foot-link:hover{color:#ffffff !important}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+
+/* ---- static-site additions ---- */
+html{scroll-behavior:smooth}
+[data-js="th-showcase"]:hover .th-progress{animation-play-state:paused !important}
