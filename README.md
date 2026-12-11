@@ -10,7 +10,8 @@ yas-clinic-website/
 ├── index.html            # the homepage
 ├── assets/
 │   ├── css/styles.css    # all styles and animations
-│   ├── js/main.js        # signature-therapies tabs + auto-advance
+│   ├── js/main.js        # programs tabs + auto-advance
+│   ├── js/site.js        # booking form, video popup, milestones timeline
 │   └── images/           # photos, logos, accreditation marks
 ├── vercel.json           # clean URLs + long-term caching for /assets
 └── README.md

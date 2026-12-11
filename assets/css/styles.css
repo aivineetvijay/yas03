@@ -147,3 +147,65 @@ a:focus-visible,button:focus-visible{outline:2px solid #4197cb;outline-offset:2p
 /* ---- static-site additions ---- */
 html{scroll-behavior:smooth}
 [data-js="th-showcase"]:hover .th-progress{animation-play-state:paused !important}
+
+/* ---------- content update: new components ---------- */
+section[id],div[id="glance"]{scroll-margin-top:16px}
+.check-dot{flex:0 0 18px;height:18px;margin-top:2px;border-radius:9999px;background:#4197cb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* milestones */
+.ms-tab{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:16px 0;cursor:pointer;font-family:"Myriad Pro",Tahoma,"Segoe UI",sans-serif;font-size:clamp(26px,2.6vw,36px);font-weight:700;color:#202945;opacity:.35;transition:opacity .3s ease,border-color .3s ease}
+.ms-tab:hover{opacity:.8}
+.ms-tab[aria-selected="true"]{opacity:1;border-bottom-color:#4197cb}
+.ms-panel{display:flex;flex-wrap:wrap;gap:32px 72px;align-items:flex-start}
+.js .ms-panel[hidden]{display:none}
+.js .ms-panel:not([hidden]){animation:fxUp .8s cubic-bezier(.2,.7,.2,1) both}
+.ms-head{flex:0 1 340px;display:flex;flex-direction:column;gap:14px}
+.ms-year{margin:0;font-family:"Myriad Pro",Tahoma,"Segoe UI",sans-serif;font-size:clamp(72px,8vw,120px);line-height:.9;font-weight:300;color:#005487}
+.ms-sum{margin:0;font-size:17px;line-height:26px;color:#2c2e35}
+.ms-list{flex:1 1 440px;margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.ms-list li{display:flex;gap:24px;align-items:baseline;padding:18px 0;border-top:1px solid rgba(32,41,69,.12);font-size:17px;line-height:25px;color:#202945;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.ms-list li:last-child{border-bottom:1px solid rgba(32,41,69,.12)}
+.ms-list li:hover{transform:translateX(6px)}
+.ms-list li span{flex:0 0 96px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#005487}
+
+/* specialties */
+.spec-all:hover{background:#005487 !important}
+
+/* stories video */
+.story-video .play-btn{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:9999px;background:#ffffff;color:#202945;display:flex;align-items:center;justify-content:center;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.story-video .play-btn svg{margin-left:4px}
+.story-video:hover .play-btn{transform:scale(1.1)}
+
+/* app phone mock-up */
+.phone{width:300px;max-width:100%;height:600px;padding:12px;box-sizing:border-box;border-radius:44px;background:#202945;box-shadow:0 40px 80px -30px rgba(32,41,69,.55)}
+.phone-screen{height:100%;box-sizing:border-box;border-radius:34px;padding:22px 22px 26px;display:flex;flex-direction:column;gap:14px;color:#ffffff;background:#003a70 url(../images/gradient-deep.jpg) center/cover}
+.store-btn{line-height:1}
+
+/* contact cells */
+.contact-cell{display:flex;flex-direction:column;gap:8px;padding:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#ffffff;transition:background-color .4s ease,transform .4s cubic-bezier(.2,.7,.2,1)}
+a.contact-cell:hover{background:rgba(255,255,255,.16);color:#ffffff;transform:translateY(-4px)}
+.contact-cell p{margin:0}
+.contact-label{font-size:12px;font-weight:700;letter-spacing:.14em;color:#95d4e9}
+.contact-value{font-family:"Myriad Pro",Tahoma,"Segoe UI",sans-serif;font-size:28px;line-height:1.1;font-weight:700;overflow-wrap:anywhere}
+.contact-note{font-size:14px;color:#e3e6ee}
+
+/* dialogs */
+.yc-dialog{border:0;padding:0;width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px);background:#ffffff;color:#2c2e35}
+.yc-dialog::backdrop{background:rgba(32,41,69,.7);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.yc-dialog[open]{animation:fxUp .5s cubic-bezier(.2,.7,.2,1) both}
+.book-form{position:relative;display:flex;flex-direction:column;gap:16px;padding:40px}
+.book-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#202945}
+.book-form input,.book-form select,.book-form textarea{font:inherit;font-weight:400;font-size:15px;color:#2c2e35;padding:12px 14px;border:1px solid #bcc3d6;border-radius:0;background:#ffffff;box-sizing:border-box;width:100%}
+.book-form input:focus,.book-form select:focus,.book-form textarea:focus{outline:2px solid #4197cb;outline-offset:0;border-color:#4197cb}
+.form-msg{margin:0;padding:12px 14px;background:#ecf3f9;font-size:14px;line-height:20px;color:#202945}
+.dlg-x{position:absolute;top:14px;right:16px;width:40px;height:40px;border:0;background:none;font-size:30px;line-height:1;color:#202945;cursor:pointer}
+#video-dialog{width:min(860px,calc(100% - 32px));background:#202945}
+.video-box{position:relative;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:48px;box-sizing:border-box;background:#202945 url(../images/gradient-deep.jpg) center/cover}
+
+/* small screens */
+@media (max-width:640px){
+  .ms-list li{flex-direction:column;gap:4px}
+  .ms-list li span{flex:none}
+  .book-form{padding:32px 20px}
+  .video-box{padding:32px 24px}
+}

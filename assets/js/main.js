@@ -1,5 +1,5 @@
 /* Yas Clinic — homepage interactions
- * Signature therapies showcase: tabs, crossfading images and a progress bar
+ * Programs showcase: tabs, crossfading images and a progress bar
  * that auto-advances every 7s (paused on hover, see styles.css).
  * Everything else on the page is pure CSS.
  */
@@ -9,7 +9,7 @@
   var data = window.YAS_THERAPIES || [];
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.th-tab'));
   var imgs = Array.prototype.slice.call(document.querySelectorAll('.th-img'));
-  var panel = document.querySelector('[role="tabpanel"]');
+  var panel = document.querySelector('.th-panel [role="tabpanel"]');
   var counter = document.querySelector('.th-panel > span');
   if (!tabs.length || !panel) return;
 
@@ -48,6 +48,8 @@
       if (chip) chip.textContent = t.proof;
       if (h3) h3.textContent = t.headline;
       if (p) p.textContent = t.body;
+      var more = panel.querySelector('.th-more');
+      if (more && t.book) more.setAttribute('data-book', t.book);
       // replay the entrance animation
       panel.classList.remove('fx-up');
       void panel.offsetWidth;
